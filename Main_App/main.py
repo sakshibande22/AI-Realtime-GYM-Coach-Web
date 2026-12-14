@@ -208,25 +208,30 @@ def main():
             unsafe_allow_html=True,
         )
     else:
-        context = webrtc_streamer(
-            key="exercise-analysis",
-            mode=WebRtcMode.SENDRECV,
-            video_processor_factory=VideoProcessorClass,
-            rtc_configuration={"iceServers": [{"urls": ["stun:stun.l.google.com:19302"]}]},
-            media_stream_constraints={
-                "video": True,
-                "audio": False
-            },
-            async_processing=True
-        )
+        
+inject_webrtc_styles()
 
-        sync_metrics_update(context)
+rtc_configuration = {
+    "iceServers": [
+        {
+            "urls": ["stun:stun.l.google.com:19302"]
+        }
+    ]
+}
 
-        if context.state.playing:
-            time.sleep(0.25)
-            st.rerun()
+context = webrtc_streamer(
+    key="exercise-analysis",
+    mode=WebRtcMode.SENDRECV,
+    video_processor_factory=VideoProcessorClass,
+    rtc_configuration=rtc_configuration,
+    media_stream_constraints={
+        "video": True,
+        "audio": False
+    },
+    async_processing=True
+)
 
-        inject_webrtc_styles()
+sync_metrics_update(context)
 
     st.divider()
 
