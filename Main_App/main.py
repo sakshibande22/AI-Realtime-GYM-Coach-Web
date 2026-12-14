@@ -330,14 +330,13 @@ def main():
 
         inject_webrtc_styles()
 
-        rtc_configuration = {
-            "iceServers": [
-                {
-                    "urls": ["stun:stun.l.google.com:19302"]
-                }
-            ]
+       rtc_configuration = {
+    "iceServers": [
+        {
+            "urls": ["stun:stun.cloudflare.com:3478"]
         }
-
+    ]
+}
         context = webrtc_streamer(
             key="exercise-analysis",
             mode=WebRtcMode.SENDRECV,
