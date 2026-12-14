@@ -45,6 +45,7 @@ def main():
         return 
 
     initial_session_defaults()
+    workout_started = st.session_state.get("workout_started", False)
 
     if "voice_pipeline" not in st.session_state:
         try:
