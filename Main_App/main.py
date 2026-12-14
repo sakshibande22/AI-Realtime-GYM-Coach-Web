@@ -328,28 +328,31 @@ def main():
 
     else:
 
-        inject_webrtc_styles()
+        
+    inject_webrtc_styles()
 
-       rtc_configuration = {
-    "iceServers": [
-        {
-            "urls": ["stun:stun.cloudflare.com:3478"]
-        }
-    ]
-}
-        context = webrtc_streamer(
-            key="exercise-analysis",
-            mode=WebRtcMode.SENDRECV,
-            video_processor_factory=VideoProcessorClass,
-            rtc_configuration=rtc_configuration,
-            media_stream_constraints={
-                "video": True,
-                "audio": False
-            },
-            async_processing=True
-        )
+    rtc_configuration = {
+        "iceServers": [
+            {
+                "urls": ["stun:stun.cloudflare.com:3478"]
+            }
+        ]
+    }
 
-        sync_metrics_update(context)
+    context = webrtc_streamer(
+        key="exercise-analysis",
+        mode=WebRtcMode.SENDRECV,
+        video_processor_factory=VideoProcessorClass,
+        rtc_configuration=rtc_configuration,
+        media_stream_constraints={
+            "video": True,
+            "audio": False
+        },
+        async_processing=True
+    )
+
+    sync_metrics_update(context)
+
 
     # =================================================
     # WORKOUT HISTORY
