@@ -97,7 +97,6 @@ def main():
             st.session_state.voice_pipeline = None
             st.warning(f"Voice coach initialization failed: {e}")
 
-    # Refresh workout state
     workout_started = st.session_state.get("workout_started", False)
 
     # =================================================
@@ -297,7 +296,6 @@ def main():
     # WORKOUT SETUP / WEBCAM
     # =================================================
 
-    # Refresh state after sidebar interactions
     workout_started = st.session_state.get("workout_started", False)
 
     if not workout_started:
@@ -328,31 +326,29 @@ def main():
 
     else:
 
-        
-    inject_webrtc_styles()
+        inject_webrtc_styles()
 
-    rtc_configuration = {
-        "iceServers": [
-            {
-                "urls": ["stun:stun.cloudflare.com:3478"]
-            }
-        ]
-    }
+        rtc_configuration = {
+            "iceServers": [
+                {
+                    "urls": ["stun:stun.cloudflare.com:3478"]
+                }
+            ]
+        }
 
-    context = webrtc_streamer(
-        key="exercise-analysis",
-        mode=WebRtcMode.SENDRECV,
-        video_processor_factory=VideoProcessorClass,
-        rtc_configuration=rtc_configuration,
-        media_stream_constraints={
-            "video": True,
-            "audio": False
-        },
-        async_processing=True
-    )
+        context = webrtc_streamer(
+            key="exercise-analysis",
+            mode=WebRtcMode.SENDRECV,
+            video_processor_factory=VideoProcessorClass,
+            rtc_configuration=rtc_configuration,
+            media_stream_constraints={
+                "video": True,
+                "audio": False
+            },
+            async_processing=True
+        )
 
-    sync_metrics_update(context)
-
+        sync_metrics_update(context)
 
     # =================================================
     # WORKOUT HISTORY
